@@ -4,6 +4,20 @@
 
 [![CI](https://github.com/labgadget015-dotcom/gadgetlab-video-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/labgadget015-dotcom/gadgetlab-video-pipeline/actions/workflows/ci.yml)
 
+> [!WARNING]
+> **Retired (December 2026).** This describes the first version, which ran on n8n Cloud and was triggered from Slack, with GPT-4o summaries. That n8n Cloud instance no longer exists, so the live-workflow link and the Quick Start below no longer work.
+>
+> The pipeline now runs on **self-hosted n8n**:
+>
+> ```
+> Telegram link ─▶ n8n ingest (canonicalise URL, dedup by video) ─▶ Postgres queue
+>                       ─▶ worker: yt-dlp audio ─▶ faster-whisper (local, CPU)
+>                       ─▶ n8n summariser (Claude, JSON: summary / key points / topics)
+>                       ─▶ Obsidian note + Google Drive archive + Telegram notify
+> ```
+>
+> The summariser webhook uses header-token auth and returns real error codes (400/403/502). A daily heartbeat alerts Slack if it stops returning a valid summary. The rest of this README is kept for history.
+
 ## What It Does
 
 Post any TikTok or YouTube URL to `#all-gadget-ai` in Slack. The pipeline automatically:
